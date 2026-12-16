@@ -5,7 +5,7 @@ CREATE TABLE users (
     password VARCHAR2(255) NOT NULL,
     admin NUMBER(1) DEFAULT 0 NOT NULL,
     active NUMBER(1) DEFAULT 1 NOT NULL,
-    avatar VARCHAR2(2048) DEFAULT NULL NOT NULL,
+    avatar VARCHAR2(2048) DEFAULT NULL,
     email_verified_at TIMESTAMP WITH TIME ZONE,
     version NUMBER(19) DEFAULT 0 NOT NULL,
     created_by VARCHAR2(36),

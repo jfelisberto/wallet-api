@@ -14,5 +14,8 @@ public record CreateUserRequest(
 
     @NotBlank(message = "A senha é obrigatória")
     @Size(min = 6, max = 100)
-    String password
+    String password,
+
+    @Size(max = 2048)
+    String avatar
 ) {}
