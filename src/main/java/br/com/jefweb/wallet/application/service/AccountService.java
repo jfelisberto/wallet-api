@@ -1,7 +1,7 @@
 package br.com.jefweb.wallet.application.service;
 
-import br.com.jefweb.wallet.application.dto.AccountResponse;
-import br.com.jefweb.wallet.application.dto.CreateAccountRequest;
+import br.com.jefweb.wallet.application.dto.request.CreateAccountRequest;
+import br.com.jefweb.wallet.application.dto.response.AccountResponse;
 import br.com.jefweb.wallet.domain.model.Account;
 import br.com.jefweb.wallet.domain.repository.AccountRepository;
 import lombok.RequiredArgsConstructor;

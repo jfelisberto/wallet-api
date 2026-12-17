@@ -1,4 +1,4 @@
-package br.com.jefweb.wallet.application.dto;
+package br.com.jefweb.wallet.application.dto.response;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;

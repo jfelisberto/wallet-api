@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.jefweb.wallet.application.dto.CreateUserRequest;
-import br.com.jefweb.wallet.application.dto.UserResponse;
+import br.com.jefweb.wallet.application.dto.request.CreateUserRequest;
+import br.com.jefweb.wallet.application.dto.response.UserResponse;
 import br.com.jefweb.wallet.application.service.UserService;
 import jakarta.validation.Valid;
 import java.util.List;

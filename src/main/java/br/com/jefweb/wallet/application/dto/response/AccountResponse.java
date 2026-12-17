@@ -1,4 +1,4 @@
-package br.com.jefweb.wallet.application.dto;
+package br.com.jefweb.wallet.application.dto.response;
 
 import br.com.jefweb.wallet.domain.model.Account;
 import java.math.BigDecimal;
