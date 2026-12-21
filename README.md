@@ -1,10 +1,10 @@
 # Wallet API
 
-API REST desenvolvida em **Java 21** e **Spring Boot 4** para gestão de contas, usuários e operações financeiras, utilizando **Oracle Database** (via Docker), **Spring Data JPA / Hibernate**, **Flyway** para versionamento de schema e **JPA Auditing** para rastreabilidade.
+API REST desenvolvida em **Java 25** e **Spring Boot 4** para gestão de contas, usuários e operações financeiras, utilizando **Oracle Database** (via Docker), **Spring Data JPA / Hibernate**, **Flyway** para versionamento de schema e **JPA Auditing** para rastreabilidade.
 
 ## Stack e Arquitetura
 
-* **Linguagem e Runtime:** Java 21 (LTS)
+* **Linguagem e Runtime:** Java 25 (LTS)
 * **Framework:** Spring Boot 4 (Web MVC, Data JPA, Validation, Flyway)
 * **Persistência:** Hibernate ORM + Driver JDBC Oracle (`ojdbc11`) + `flyway-database-oracle`
 * **Banco de Dados:** Oracle Database (Oracle Free 23ai via Docker)
@@ -17,7 +17,7 @@ API REST desenvolvida em **Java 21** e **Spring Boot 4** para gestão de contas,
 
 ## Pré-requisitos
 
-* **JDK 21** (`java -version` e `javac -version` configurados para Java 21)
+* **JDK 25** (`java -version` e `javac -version` configurados para Java 25)
 * **Maven Wrapper (`./mvnw`)** incluído no repositório
 * **Docker e Docker Compose** para executar a instância do Oracle Database
 
