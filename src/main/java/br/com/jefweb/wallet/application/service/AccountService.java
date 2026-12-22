@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -39,5 +41,20 @@ public class AccountService {
             .stream()
             .map(AccountResponse::fromEntity)
             .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public AccountResponse findById(UUID id) {
+        Account account = accountRepository.findById(id)
+            .orElseThrow(() -> new NoSuchElementException("Conta não encontrada: " + id));
+
+        return AccountResponse.fromEntity(account);
+    }
+
+    @Transactional
+    public void delete(UUID id) {
+        Account account = accountRepository.findById(id)
+            .orElseThrow(() -> new NoSuchElementException("Conta não encontrada: " + id));
+        accountRepository.delete(account);
     }
 }
