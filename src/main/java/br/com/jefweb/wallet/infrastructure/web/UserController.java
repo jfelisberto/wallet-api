@@ -11,13 +11,15 @@ import org.springframework.web.bind.annotation.RestController;
 import br.com.jefweb.wallet.application.dto.request.CreateUserRequest;
 import br.com.jefweb.wallet.application.dto.response.UserResponse;
 import br.com.jefweb.wallet.application.service.UserService;
+import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+
+@Hidden
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-
 public class UserController {
     private final UserService userService;
 
