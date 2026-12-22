@@ -1,0 +1,22 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-free:23-slim
+    container_name: db-oracle
+    profiles: ["oracle", "all"]
+    restart: unless-stopped
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: defina_aqui_a_senha_do_administrador
+      APP_USER: usuario_acesso_ao_banco
+      APP_USER_PASSWORD: senha_usuario_acesso_ao_banco
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  oracle_data:

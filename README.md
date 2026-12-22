@@ -9,31 +9,38 @@ API REST desenvolvida em **Java 21** e **Spring Boot 4** para gestão de contas,
 * **Segurança:** Argon2id (`PasswordEncoder` com Bouncy Castle), JWT (JJWT) e revogação/blacklist no Redis com TTL
 * **Persistência:** Hibernate ORM + Driver JDBC Oracle (`ojdbc11`) + `flyway-database-oracle`
 * **Banco de Dados:** Oracle Database (Oracle Free 23ai via Docker) e Redis (instância local)
+* **Documentação:** OpenAPI 3 / Swagger UI (`springdoc-openapi`)
 * **Boas Práticas Aplicadas:**
   * Arquitetura em camadas (`domain`, `application`, `infrastructure`)
   * `BaseEntity` (`@MappedSuperclass`) para padronização de identidade (`UUID`), versionamento otimista (`@Version`) e auditoria (`@CreatedDate`, `@LastModifiedDate`, `@CreatedBy`, `@LastModifiedBy`)
   * Soft delete com `@SoftDelete` (`deleted_at`) e índice único funcional para registros ativos no Oracle
   * Tratamento global de exceções com `@RestControllerAdvice` e `ProblemDetail` (RFC 7807)
-  * DTOs imutáveis com Java `record` e Bean Validation (`@Valid`), incluindo validação cruzada de confirmação de senha
+  * DTOs imutáveis com Java `record` e Bean Validation (`@Valid`), incluindo validação cruzada de confirmação de senha[cite: 29, 30]
 
 ## Pré-requisitos
 
 * **JDK 21** (`java -version` e `javac -version` configurados para Java 21)
 * **Maven Wrapper (`./mvnw`)** incluído no repositório
 * **Docker e Docker Compose** para executar a instância do Oracle Database
-* **Redis** em execução local (porta padrão `6379`)
+* **Redis** em execução local (porta padrão `6379`)[cite: 29, 30]
 
 ## Como Executar Localmente
 
 ### 1. Subir o Oracle Database via Docker
 
-No diretório do seu ambiente Docker de bancos, inicie o container Oracle:
+O repositório inclui um `docker-compose.yml` de referência com o serviço `oracle-db` (`gvenzl/oracle-free:23-slim`, container `db-oracle`, porta `1521`, volume `oracle_data` e `healthcheck` integrado).
+No docker-compose.yml de exemplo, `ORACLE_PASSWORD` define a senha do administrador e `APP_USER` / `APP_USER_PASSWORD` correspondem às credenciais usadas em `DB_USERNAME` e `DB_PASSWORD`no `.env`.
+Como ele usa os profiles `oracle` e `all`, suba com:
 
 ```bash
 docker compose --profile oracle up -d
 ```
 
 Aguarde a inicialização do serviço na porta `1521` com o service name `FREEPDB1`.
+Para acompanhar o healthcheck até ficar healthy (service name FREEPDB1):
+```bash
+docker compose ps
+```
 
 ### 2. Configurar Variáveis de Ambiente
 
@@ -69,6 +76,11 @@ Na raiz do projeto, inicie o servidor:
 
 O **Flyway** executará as migrations de `src/main/resources/db/migration`, o **Hibernate** validará o schema (`ddl-auto: validate`) e a API responderá em `http://localhost:8080`.
 
+## Documentação Interativa (Swagger / OpenAPI)
+* Swagger UI: http://localhost:8080/swagger-ui.html (ou http://localhost:8080/swagger-ui/index.html)
+* Especificação OpenAPI (JSON): http://localhost:8080/v3/api-docs
+* Como autenticar na interface: faça POST /api/auth/login para obter o accessToken, clique em Authorize, informe apenas o token (sem prefixo Bearer ) e execute as rotas protegidas.
+
 ## Endpoints Disponíveis
 As rotas sob /api/** (exceto o fluxo de login, conforme configurado no SecurityConfig) esperam o cabeçalho Authorization: Bearer <token>.
 
@@ -97,7 +109,7 @@ curl -X POST http://localhost:8080/api/auth/login \
 curl -X POST http://localhost:8080/api/accounts \
   -H "Content-Type: application/json" \
   -d '{
-    "holderName": "Jeferson Felisberto",
+    "holderName": "Juliano Felisberto",
     "document": "12345678900",
     "initialBalance": 1500.50
   }'
